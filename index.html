@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phishin skam (Do not reeddem)</title>
+  <style>
+    /* --- Base Reset & Theme --- */
+    :root {
+      --bg: #0b1020;
+      --bg-accent: #0f1733;
+      --primary: #7cf7d4;
+      --primary-soft: #b7ffe8;
+      --warning: #ffd166;
+      --danger: #ff6b6b;
+      --text: #eaf2ff;
+      --muted: #a4b0d6;
+      --glass: rgba(255,255,255,0.06);
+      --glass-strong: rgba(255,255,255,0.12);
+      --shadow: 0 20px 60px rgba(0,0,0,0.5);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 15% 10%, #15224f 0%, var(--bg) 50%),
+                  radial-gradient(1000px 600px at 85% 90%, #212b56 0%, var(--bg) 40%);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    /* --- Container --- */
+    .shell {
+      width: min(960px, 95vw);
+      background: linear-gradient(180deg, var(--glass) 0%, rgba(255,255,255,0.03) 100%);
+      border: 1px solid var(--glass-strong);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      backdrop-filter: blur(8px);
+    }
+
+    /* --- Header / Disclaimer Banner --- */
+    .banner {
+      background: linear-gradient(90deg, #1b2a57, #1f2f66 40%, #1a2857 100%);
+      padding: 22px clamp(16px, 3vw, 32px);
+      display: grid;
+      gap: 8px;
+      border-bottom: 1px solid var(--glass-strong);
+    }
+    .banner h1 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 32px);
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(124, 247, 212, 0.12);
+      border: 1px dashed rgba(124, 247, 212, 0.45);
+      color: var(--primary);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .banner p {
+      margin: 4px 0 0 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* --- Fake Urgency Card (clearly labeled demo) --- */
+    .card {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 18px;
+      padding: clamp(18px, 3vw, 28px);
+    }
+
+    @media (max-width: 880px) {
+      .card { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--glass-strong);
+      border-radius: calc(var(--radius) - 8px);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel::after { /* subtle shimmer */
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -20%;
+      width: 60%;
+      height: 220%;
+      transform: rotate(15deg);
+      background: radial-gradient(closest-side, rgba(255,255,255,0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+    .fake-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .fake-title {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.2px;
+    }
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: var(--warning);
+      background: rgba(255, 209, 102, 0.1);
+    }
+
+    .countdown {
+      font-variant-numeric: tabular-nums;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin: 6px 0 10px;
+      text-shadow: 0 6px 30px rgba(124, 247, 212, 0.25);
+    }
+    .hint {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    button, .ghost {
+      appearance: none;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      transition: transform 0.08s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .cta {
+      background: linear-gradient(180deg, var(--primary) 0%, var(--primary-soft) 100%);
+      color: #041218;
+      box-shadow: 0 10px 25px rgba(124, 247, 212, 0.4), inset 0 -8px 20px rgba(0,0,0,0.15);
+    }
+    .cta:active { transform: translateY(1px) scale(0.995); }
+
+    .ghost {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: var(--text);
+    }
+
+    /* --- Teaching panel --- */
+    .list {
+      display: grid;
+      gap: 12px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .dot {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      font-size: 14px; font-weight: 800;
+    }
+    .li-title { font-weight: 700; }
+    .li-note { color: var(--muted); font-size: 14px; }
+
+    /* --- Modal --- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal {
+      width: min(720px, 94vw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--glass-strong);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .modal h3 { margin: 0 0 8px; }
+    .modal p { color: var(--muted); }
+
+    .footer {
+      padding: 14px clamp(16px, 3vw, 28px);
+      border-top: 1px solid var(--glass-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="shell" role="region" aria-label="Phishing Awareness Demo">
+    <div class="banner">
+      <h1>
+        🛡️ Phishin skam (Do not reeddem) — <span class="tag">This is a classroom exercise</span>
+      </h1>
+      <p><strong>Created by Leo Ye & ChatGPT approved by Mr.Rohi for AP CSP.</strong> This page is unintentionally intentional designed to <em>look</em> a biiiit sketchy while being 101% harmless. It never collects or sends data and exists only to help students learn to spot common red flags.</p>
+    </div>
+
+    <div class="card" aria-live="polite">
+      <div class="panel" aria-label="Demo urgency panel">
+        <div class="fake-header">
+          <div class="fake-title">"Account Action" Prompt (DEMO)</div>
+          <div class="pill" aria-hidden="true">Training Mode</div>
+        </div>
+        <div class="countdown" id="countdown" aria-label="Countdown timer">05:30</div>
+        <div class="hint">Notice the pressure tactic? Real phish often use countdowns, threats, or scare language.</div>
+        <div class="button-row">
+          <button class="cta" id="proceedBtn" aria-describedby="disclaimer">Click me bro</button>
+          <button class="ghost" id="whyBtn">Why this is sus</button>
+        </div>
+        <p id="disclaimer" class="hint" style="margin-top:10px;">This is a prank-style <strong>training exercise by Leo Ye approved by Mr.Rohit (AP CSP)</strong>. Nothing here is real or transmitted.</p>
+      </div>
+
+      <div class="panel" aria-label="How to spot red flags">
+        <h2 style="margin:0 0 10px;">Spot the Red Flags</h2>
+        <ul class="list">
+          <li>
+            <div class="dot">1</div>
+            <div>
+              <div class="li-title">Urgency & countdowns</div>
+              <div class="li-note">Pressure to act quickly limits critical thinking. Always pause and verify.</div>
+            </div>
+          </li>
+          <li>
+            <div class="dot">2</div>
+            <div>
+              <div class="li-title">Generic language</div>
+              <div class="li-note">Real services usually address you by name and use consistent tone and branding.</div>
+            </div>
+          </li>
+          <li>
+            <div class="dot">3</div>
+            <div>
+              <div class="li-title">Odd links or buttons</div>
+              <div class="li-note">Hover to preview where a link goes. When in doubt, don’t click—visit the site directly.</div>
+            </div>
+          </li>
+          <li>
+            <div class="dot">4</div>
+            <div>
+              <div class="li-title">Requests for sensitive info</div>
+              <div class="li-note">No reputable service will ask for passwords via email or random pages. This demo never asks for any data.</div>
+            </div>
+          </li>
+          <li>
+            <div class="dot">5</div>
+            <div>
+              <div class="li-title">Typos & visual inconsistencies</div>
+              <div class="li-note">Mismatched styles, spacing, or small spelling errors are common in phish. Stay alert.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>© <span id="year"></span> AP CSP — Mr. Rohit • Exercise only • No data collected</div>
+      <div><a href="#" id="moreInfo">Classroom tips</a></div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle">Nice catch! This was a demo.</h3>
+      <p>
+        You clicked the button in a page designed to look a bit suspicious—but it’s <strong>only</strong> a training exercise set up by <strong>Mr. Rohit (AP CSP)</strong>.
+      </p>
+      <p>
+        Remember the core steps: <strong>Pause</strong>, <strong>Inspect</strong> (URL, sender, domain), <strong>Verify</strong> through an official channel, and <strong>Report</strong> to your school’s IT or teacher.
+      </p>
+      <div class="button-row">
+        <button class="cta" id="closeModal">Got it</button>
+        <button class="ghost" id="showWhy">Show the red flags again</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Countdown (30 seconds)
+    let seconds = 30;
+    const countdownEl = document.getElementById('countdown');
+    const format = (s) => `00:${String(s).padStart(2, '0')}`;
+    countdownEl.textContent = format(seconds);
+
+    const tick = () => {
+      seconds = Math.max(0, seconds - 1);
+      countdownEl.textContent = format(seconds);
+      countdownEl.style.color = seconds <= 5 ? getComputedStyle(document.documentElement).getPropertyValue('--danger') : '';
+      if (seconds === 0) clearInterval(timer);
+    };
+    const timer = setInterval(tick, 1000);
+
+    // Modal logic
+    const backdrop = document.getElementById('modalBackdrop');
+    const proceedBtn = document.getElementById('proceedBtn');
+    const closeModal = document.getElementById('closeModal');
+    const showWhy = document.getElementById('showWhy');
+    const whyBtn = document.getElementById('whyBtn');
+    const moreInfo = document.getElementById('moreInfo');
+
+    const openModal = () => {
+      backdrop.style.display = 'flex';
+    };
+    const hideModal = () => {
+      backdrop.style.display = 'none';
+    };
+
+    proceedBtn.addEventListener('click', openModal);
+    closeModal.addEventListener('click', hideModal);
+    showWhy.addEventListener('click', () => {
+      hideModal();
+      document.querySelector('.panel[aria-label="How to spot red flags"]').scrollIntoView({ behavior: 'smooth' });
+    });
+    whyBtn.addEventListener('click', () => {
+      document.querySelector('.panel[aria-label="How to spot red flags"]').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Extra classroom tips
+    moreInfo.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert(
+        'Classroom tips:\n\n• Encourage students to hover over links before clicking.\n• Compare the URL to the official site by typing it yourself.\n• If unsure, report to IT/teacher—better safe than sorry.\n• Use a password manager; it won\'t autofill on fake domains.'
+      );
+    });
+  </script>
+</body>
+</html>
